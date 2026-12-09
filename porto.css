@@ -1,0 +1,743 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@400;500;600&display=swap');
+
+/* Lima Cocina Peruana: carta editorial. Azul da fachada da casa, vermelho do logo e papel claro. */
+.porto {
+  color-scheme: light;
+  --paper: #f6f4ee;
+  --ink: #0f1417;
+  --black: var(--paper);
+  --cream: var(--ink);
+  --teal: #1d3f8f;
+  --deep: #12295f;
+  --red: #b3241b;
+  --orange: var(--red);
+  --muted: #566367;
+  --line: #d9d6cb;
+  --surface: #fffefb;
+  --display: "Bodoni Moda", "Didot", Georgia, serif;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --body: "Jost", system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-variant-numeric: lining-nums;
+}
+.porto h1, .porto h2, .porto h3, .porto h4 { text-transform: none; font-weight: 400; margin: 0 }
+.porto ::selection { background: var(--teal); color: #fff }
+
+/* Cabeçalho em pílula */
+.porto .top {
+  position: sticky; top: 0; z-index: 20; height: auto; min-height: 0;
+  margin: 14px max(14px, calc((100vw - 1500px) / 2 + 14px)) 0;
+  padding: 6px 8px 6px 10px;
+  background: #f6f4eef2; backdrop-filter: blur(10px);
+  border: 1px solid var(--ink); border-radius: 999px; color: var(--ink);
+  gap: .8rem;
+}
+.porto .brand { gap: .6rem; font: 500 .66rem/1.1 var(--body); letter-spacing: .16em; text-transform: uppercase }
+.porto .brand img { width: 34px; height: 34px; border: 0; border-radius: 50%; background: #fff }
+.porto .brand span { display: grid }
+.porto .brand b { font: 400 1.05rem/1 var(--display); letter-spacing: 0; text-transform: none; display: block }
+.porto .top nav { margin-left: auto; gap: clamp(.9rem, 2.4vw, 2rem); font: 500 .68rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase }
+.porto .top nav a { padding: .55rem .2rem; border-bottom: 1px solid transparent }
+.porto .top nav a:hover { border-color: var(--red); color: var(--red) }
+.porto .top-visit { display: none }
+.porto .button, .porto .top-action {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  background: var(--ink); color: #fff; border: 1px solid var(--ink); border-radius: 999px;
+  font: 500 .7rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; padding: .85rem 1.15rem; min-height: 40px;
+  transition: background .2s, color .2s, border-color .2s, transform .2s;
+}
+.porto .button:hover, .porto .top-action:hover { background: var(--teal); border-color: var(--teal); color: #fff; transform: none }
+.porto .button.outline { background: transparent; color: var(--ink); border-color: var(--ink) }
+.porto .button.outline:hover { background: var(--ink); color: #fff }
+.porto .top-action { background: var(--teal); border-color: var(--teal) }
+.porto .top-action span { background: #fff; color: var(--teal); border-radius: 999px; min-width: 1.5em; padding: .1em .45em; text-align: center }
+.porto .skip:focus { z-index: 40 }
+
+/* Hero */
+.porto .storefront { background: var(--paper); color: var(--ink); min-height: 0 }
+.p-hero { position: relative; padding: clamp(1.1rem, 3vw, 2.2rem) clamp(1rem, 3vw, 2.4rem) 0; text-align: center; overflow: hidden; max-width: 1560px; margin: 0 auto }
+.p-hero-bar { display: flex; justify-content: space-between; gap: 1rem; font: 500 .62rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); padding-bottom: clamp(1.2rem, 3vw, 2.2rem) }
+.p-hero-bar span:nth-child(2) { color: var(--red) }
+.porto .p-title { font: 400 clamp(3.3rem, 15.4vw, 6.6rem)/.86 var(--display); letter-spacing: -.035em; text-transform: uppercase; color: var(--ink); text-wrap: balance }
+.porto .p-title-small { display: block; font: italic 500 clamp(1.5rem, 4.6vw, 3.4rem)/1 var(--serif); letter-spacing: 0; text-transform: none; color: var(--teal); margin-bottom: .1em }
+.p-tag { font: italic 600 clamp(.95rem, 1.6vw, 1.2rem)/1.2 var(--serif); letter-spacing: .12em; text-transform: uppercase; color: var(--deep); margin: clamp(1rem, 2vw, 1.5rem) 0 .5rem }
+.p-sub { max-width: 30rem; margin: 0 auto; font-size: .82rem; line-height: 1.65; color: var(--muted); letter-spacing: .04em }
+.p-stage { position: relative; display: grid; place-items: center; margin-top: clamp(1.6rem, 3.5vw, 3rem) }
+.p-photo { position: relative; margin: 0; width: min(400px, 74vw); aspect-ratio: .78; border-radius: 999px 999px 8px 8px; overflow: hidden; background: #10252b; box-shadow: 0 30px 70px -30px #0b2c35 }
+.p-photo img { width: 100%; height: 100%; object-fit: cover; display: block }
+.p-photo figcaption { position: absolute; left: 50%; bottom: .8rem; transform: translateX(-50%); font: 500 .55rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: #ffffffcc; white-space: nowrap }
+.p-float { position: absolute; z-index: 2; display: grid; gap: .25rem; text-align: left; padding: 1rem 1.15rem; background: var(--surface); border: 1px solid var(--ink); border-radius: 4px; max-width: 12.5rem }
+.p-float small { font: 500 .58rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--red) }
+.p-float strong { font: 400 2rem/1 var(--display); letter-spacing: -.02em }
+.p-float span { font: italic 500 1rem/1.15 var(--serif); color: var(--muted) }
+.p-float-l { left: 4%; top: 18%; transform: rotate(-3deg) }
+.p-float-r { right: 4%; bottom: 14%; transform: rotate(2.5deg) }
+.p-status { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: 1.6rem }
+.p-chip { display: inline-flex; align-items: center; gap: .55rem; padding: .55rem .95rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font: 500 .62rem/1 var(--body); letter-spacing: .15em; text-transform: uppercase }
+.p-chip i { width: .55rem; height: .55rem; border-radius: 50%; background: var(--red) }
+.p-chip[data-open=true] i { background: #1d9a5b; box-shadow: 0 0 0 4px #1d9a5b26 }
+.p-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 1.8rem; padding: 1.6rem 0 clamp(2.4rem, 6vw, 4.4rem) }
+.p-cta { background: var(--teal); color: #fff; border-radius: 999px; padding: 1rem 1.7rem; font: 500 .7rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; transition: background .2s }
+.p-cta:hover { background: var(--ink) }
+.p-link { font: 500 .68rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: .3rem }
+
+/* Carta */
+.porto .catalog.p-catalog { max-width: 1560px; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2.4rem) clamp(2rem, 5vw, 4rem); scroll-margin-top: 70px }
+.p-menu-head { display: flex; justify-content: space-between; gap: 1rem; padding: .9rem 0; border-top: 1px solid var(--ink); font: 500 .62rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase }
+.p-closed { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin: .6rem 0 0; padding: .9rem 1.1rem; border: 1px solid var(--red); border-radius: 6px; color: var(--red); background: #a3173a0d }
+.p-closed span { font: 500 .66rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase }
+.p-closed small { color: var(--muted); font-size: .78rem; letter-spacing: .02em }
+.p-menu-body { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 4rem); padding-top: clamp(1.5rem, 4vw, 3rem); align-items: start }
+.p-index { display: grid; gap: 0; position: sticky; top: 84px }
+.p-index-btn { all: unset; box-sizing: border-box; cursor: pointer; position: relative; font: 400 clamp(2.2rem, 4.3vw, 4.4rem)/1 var(--display); letter-spacing: -.03em; text-transform: uppercase; color: #c6cac8; transition: color .25s, transform .25s; padding: .05em 0 }
+.p-index-btn sup { font: 500 .62rem/1 var(--body); letter-spacing: .1em; margin-left: .5rem; vertical-align: top; position: relative; top: .8em; color: inherit }
+.p-index-btn:hover { color: var(--ink) }
+.p-index-btn[aria-pressed=true] { color: var(--teal) }
+.p-index-btn[aria-pressed=true] sup { color: var(--red) }
+.p-index-btn:focus-visible { outline: 2px solid var(--red); outline-offset: 4px }
+.p-panel { min-width: 0 }
+.p-panel-head { padding-bottom: 1.2rem; border-bottom: 1px solid var(--ink) }
+.p-panel-head h2 { font: 400 clamp(2.3rem, 4.6vw, 4.2rem)/1 var(--display); letter-spacing: -.03em; text-transform: uppercase; color: var(--ink) }
+.p-panel-head p { margin: .7rem 0 0; font: italic 500 1.25rem/1.2 var(--serif); color: var(--deep) }
+.p-panel-head p strong { font-style: normal; font: 500 .75rem/1 var(--body); letter-spacing: .14em; background: var(--red); color: #fff; padding: .4rem .6rem; border-radius: 999px; margin-left: .3rem; vertical-align: middle }
+.p-entries { margin-top: 1rem; color: var(--muted) }
+.p-entries summary { cursor: pointer; font: 500 .66rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--red) }
+.p-entries p, .p-note { margin: .6rem 0 0; font: italic 500 1.08rem/1.35 var(--serif); color: var(--muted) }
+.p-group { margin-top: clamp(1.8rem, 3.5vw, 2.8rem) }
+.p-group h3 { font: italic 500 1.55rem/1 var(--serif); color: var(--teal); padding-bottom: .55rem; margin-bottom: .1rem; border-bottom: 1px solid var(--line) }
+.p-list { display: grid }
+.p-item { display: grid; grid-template-columns: minmax(0, auto) minmax(1rem, 1fr) auto auto; align-items: baseline; gap: 0 .75rem; padding: .95rem 0; border-bottom: 1px solid var(--line) }
+.p-item-main { grid-column: 1 }
+.p-item h4 { font: 400 clamp(1.2rem, 1.9vw, 1.5rem)/1.1 var(--display); letter-spacing: -.01em }
+.p-item p { margin: .3rem 0 0; font: 500 .74rem/1.4 var(--body); letter-spacing: .03em; color: var(--muted); max-width: 34rem }
+.p-dots { grid-column: 2; align-self: start; height: 1.3em; font-size: clamp(1.2rem, 1.9vw, 1.5rem); border-bottom: 1px dotted #8f9999 }
+.p-item .price { grid-column: 3; align-self: start; padding-top: .25rem; font: 500 .95rem/1 var(--body); letter-spacing: .04em; color: var(--ink) }
+.p-add { grid-column: 4; align-self: center; margin-left: .4rem; padding: .55rem .85rem; min-height: 0; background: transparent; color: var(--ink); border: 1px solid var(--ink); font-size: .6rem }
+.p-add::before { content: "+"; font: 400 1.1rem/.6 var(--body); letter-spacing: 0 }
+.p-add:hover { background: var(--teal); border-color: var(--teal); color: #fff }
+.p-off { display: block; margin-top: .35rem; font: italic 500 .98rem/1.2 var(--serif); color: var(--red) }
+.p-item.is-off h4, .p-item.is-off .price { color: #8d9696 }
+
+/* Fotos ilustrativas */
+.p-banner { position: relative; margin: 1.4rem 0 .4rem; border-radius: 999px 999px 4px 4px; overflow: hidden; aspect-ratio: 21 / 8; background: #dfe9ea }
+.p-banner img { width: 100%; height: 100%; object-fit: cover; display: block }
+.p-banner figcaption, .p-thumb figcaption { position: absolute; right: .8rem; bottom: .6rem; font: 500 .56rem/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: #fff; background: rgba(11, 70, 86, .6); padding: .35rem .55rem; border-radius: 999px }
+.p-thumb { position: relative; grid-column: 1; grid-row: 1 / span 2; width: 5.4rem; aspect-ratio: 4 / 5; margin: 0 .5rem 0 0; border-radius: 999px 999px 6px 6px; overflow: hidden; background: #dfe9ea; align-self: center }
+.p-thumb img { width: 100%; height: 100%; object-fit: cover; display: block }
+.p-thumb figcaption { display: none }
+.p-item.has-photo { grid-template-columns: auto minmax(0, auto) minmax(1rem, 1fr) auto auto }
+.p-item.has-photo .p-item-main { grid-column: 2 }
+.p-item.has-photo .p-dots { grid-column: 3 }
+.p-item.has-photo .price { grid-column: 4 }
+.p-item.has-photo .p-add { grid-column: 5 }
+.p-item.has-photo { align-items: center }
+.p-item.has-photo .p-dots { align-self: end; margin-bottom: 1.2rem }
+.p-item.has-photo .price { align-self: center; padding-top: 0 }
+
+/* Palavra gigante, como no editorial de referência */
+.p-giant { overflow: hidden; height: clamp(3.6rem, 13vw, 13rem); text-align: center; line-height: 1; margin-top: clamp(1rem, 3vw, 2rem); user-select: none }
+.p-giant span { display: block; font: 400 clamp(5rem, 25.5vw, 26rem)/.84 var(--display); letter-spacing: -.04em; text-transform: uppercase; color: var(--teal); white-space: nowrap }
+
+/* Fechamento */
+.porto footer.p-footer { display: block; background: var(--deep); color: #eaf4f6; border: 0; padding: clamp(2.4rem, 6vw, 5rem) clamp(1.2rem, 4vw, 3rem) 1.5rem; border-radius: 28px 28px 0 0; text-align: center }
+.p-footer .p-foot-eyebrow { font: 500 .6rem/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: #9cc5cf }
+.p-footer h2 { font: 400 clamp(2rem, 5.6vw, 4.6rem)/1.02 var(--serif); letter-spacing: .01em; text-transform: uppercase; color: #f4f8f8; max-width: 16ch; margin: 1rem auto 0 }
+.p-footer h2 em, .p-footer address em { font-style: italic; text-transform: none; color: #f08a97 }
+.p-footer address { font: 400 clamp(1.2rem, 2.6vw, 2rem)/1.2 var(--serif); font-style: normal; text-transform: uppercase; letter-spacing: .03em; margin: clamp(2rem, 5vw, 3.2rem) auto 0; max-width: 30ch }
+.p-foot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1.5rem; max-width: 880px; margin: clamp(2rem, 4vw, 3rem) auto 0; text-align: left; border-top: 1px solid #ffffff30; padding-top: 1.6rem }
+.p-foot-grid small { display: block; font: 500 .58rem/1 var(--body); letter-spacing: .2em; text-transform: uppercase; color: #9cc5cf; margin-bottom: .6rem }
+.p-foot-grid span, .p-foot-grid a { display: block; font: 400 1.18rem/1.35 var(--serif) }
+.p-foot-grid a:hover { color: #f08a97 }
+#p-hours { display: grid; gap: .15rem }
+.p-foot-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem; margin-top: 2.6rem; padding-top: 1rem; border-top: 1px solid #ffffff20; font: 500 .58rem/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: #9cc5cf }
+.p-foot-end a:hover { color: #fff }
+.p-foot-credit { font-size: .73rem; line-height: 1.5; letter-spacing: .03em; text-transform: none }
+.p-foot-credit a { text-decoration: underline; text-underline-offset: .18em }
+.porto.admin-page .p-giant, .porto.admin-page .p-footer .p-foot-big { display: none }
+.porto.admin-page footer.p-footer { padding-block: 1rem; border-radius: 0; background: var(--deep) }
+
+/* Pedido, acompanhamento e diálogos */
+.porto .cart-summary { background: var(--ink); border: 1px solid var(--ink); border-radius: 999px; padding: 1rem 1.4rem; box-shadow: 0 14px 40px -12px #0b2c35aa }
+.porto .cart-summary:hover { background: var(--teal); border-color: var(--teal) }
+.porto .track-area { padding-top: 1rem }
+.porto .tracking-card { background: var(--surface); border: 1px solid var(--ink); border-top: 4px solid var(--teal); border-radius: 8px; box-shadow: none; color: var(--ink) }
+.porto .tracking-card .track-header h2 { font: 400 clamp(2rem, 4vw, 3rem)/1 var(--display); text-transform: uppercase; letter-spacing: -.02em }
+.porto .track-header .eyebrow { color: var(--red); font: 500 .62rem/1 var(--body); letter-spacing: .2em }
+.porto .tracking-card .subtle, .porto .tracking-card .steps li { color: var(--muted) }
+.porto .tracking-card .steps li { border-color: var(--line) }
+.porto .tracking-card .steps .done { border-color: var(--teal); color: var(--ink) }
+.porto .tracking-card .tracking-state { color: var(--red) }
+.porto .tracking-card .line { border-color: var(--line) }
+.porto .tracking-card select { background: var(--surface); color: var(--ink); border-color: var(--ink) }
+.porto dialog { background: var(--paper); color: var(--ink); border: 1px solid var(--ink); border-radius: 14px }
+.porto dialog::backdrop { background: #0b2c35b8 }
+.porto dialog h3 { font: 400 1.9rem/1 var(--display); text-transform: uppercase }
+.porto dialog:has([data-form=checkout]) { background: var(--paper); color: var(--ink); border-color: var(--ink) }
+.porto dialog:has([data-form=checkout]) .outline { color: var(--ink); border-color: var(--ink) }
+.porto dialog:has([data-form=checkout]) .outline:hover { background: var(--ink); color: #fff }
+.porto dialog:has([data-form=checkout]) .subtle { color: var(--muted) }
+.porto dialog:has([data-form=checkout]) .line { border-color: var(--line) }
+.porto dialog:has([data-form=checkout]) .price { color: var(--red) }
+.porto dialog:has([data-form=checkout]) input, .porto dialog:has([data-form=checkout]) textarea, .porto dialog:has([data-form=checkout]) select { background: var(--surface); color: var(--ink); border-color: #aab2b3; border-radius: 6px }
+.porto dialog:has([data-form=checkout]) .error { color: var(--red) }
+.porto input, .porto select, .porto textarea { background: var(--surface); color: var(--ink); border-color: var(--line) }
+.porto .error { color: var(--red) }
+.porto-choice { margin-bottom: .7rem }
+.porto #notice { background: var(--ink); color: #fff; border-radius: 999px; font: 500 .72rem/1.3 var(--body); letter-spacing: .08em; padding: .7rem 1.1rem }
+
+/* Horários no painel */
+.service-panel { display: grid; gap: 1rem; min-width: 0 }
+.service-panel > *, .service-card > * { min-width: 0 }
+.service-times input { min-width: 0; width: 100% }
+@media (max-width: 650px) { .service-card { padding: .9rem } .service-times input { font-size: .95rem; padding-inline: .5rem } }
+.porto.admin-page .admin-hero .eyebrow { color: #bfe8f1 }
+.service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem }
+.service-card { display: grid; gap: .8rem; padding: 1.1rem; border: 1px solid var(--line); border-radius: 10px; background: #fbfaf7 }
+.service-card[data-open=true] { border-color: #8fd0b2 }
+.service-top { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap }
+.service-top h4 { font: 400 1.7rem/1 var(--display) }
+.service-state { display: inline-flex; align-items: center; gap: .5rem; font: 500 .68rem/1 var(--body); letter-spacing: .1em; text-transform: uppercase; padding: .45rem .7rem; border-radius: 999px; background: #a3173a14; color: var(--red) }
+.service-state i { width: .5rem; height: .5rem; border-radius: 50%; background: currentColor }
+.service-card[data-open=true] .service-state { background: #1d9a5b1a; color: #16784a }
+.segmented { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem }
+.segmented .button { padding: .6rem .2rem; min-height: 40px; justify-content: center; letter-spacing: .07em; font-size: .62rem; white-space: nowrap }
+.segmented .button[aria-pressed=true] { background: var(--ink); color: #fff; border-color: var(--ink) }
+.service-times { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem }
+.service-times label { display: grid; gap: .3rem; font: 500 .66rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted) }
+.service-times input { min-height: 44px; font-size: 1.05rem }
+
+.porto.admin-page { background: #f3f1ea; --line: #d5ddd7; --muted: #495e5b }
+.porto.admin-page .admin-hero {
+  background: linear-gradient(112deg,var(--deep),#0f6074);
+  color: #fff9ef;
+  border-color: #2a7084;
+}
+.porto.admin-page .admin-hero-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.1rem;
+  min-height: 0;
+  padding-block: clamp(1.45rem,4vw,2.4rem);
+}
+.porto.admin-page .admin-hero h1 { font-size: clamp(2.9rem,5vw,4.6rem); letter-spacing: -.025em }
+.porto.admin-page .admin-hero .row { margin: 0 }
+.porto.admin-page .admin-hero .outline { color: #fff9ef; border-color: #819f96; min-height: 40px }
+.porto.admin-page .admin-hero .outline:hover { color: var(--ink) }
+.porto.admin-page .admin-hero [data-action="sound"][aria-pressed="true"] { color: #0b3743; background: #bfe8f1; border-color: #bfe8f1 }
+.porto .admin-nav { background: var(--surface); color: var(--ink); border: 1px solid var(--line); padding: .7rem }
+.porto .admin-nav-group p { color: var(--muted); font-size: .8rem }
+.porto .admin-nav .button { color: var(--ink); border-color: transparent; min-height: 40px }
+.porto .admin-nav .button[aria-pressed=true] { background: #dff1f5; color: #0b4656; border-color: #b9dde6 }
+.porto .admin-content .panel, .porto .admin-empty, .porto dialog {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.porto .admin-section-head h2, .porto .admin-content .panel h3 { color: var(--ink) }
+.porto .admin-section-head p, .porto .admin-content .subtle, .porto .order-number { color: var(--muted) }
+.porto .admin-order-items, .porto .admin-content .finance > div { background: #eef5f6 }
+.porto .admin-content .price, .porto .admin-content .finance strong { color: var(--orange) }
+.porto .admin-stages button { background: var(--surface); color: #314743; border-color: var(--line); min-height: 67px }
+.porto .admin-stages strong { color: var(--ink); font: 700 1.45rem/1 var(--body) }
+.porto .admin-stages button[aria-pressed=true] { background: #dff1f5; color: #0b4656; border-color: #5aa9bd; box-shadow: none }
+.porto .admin-filter-label .button[aria-pressed=true] { background: #dff1f5; color: #0b4656 }
+.porto input, .porto select, .porto textarea { background: var(--surface); color: var(--ink); border-color: var(--line) }
+.porto .admin-content :is(input,select,textarea):focus { outline-color: #0e8ea8 }
+.porto .porto-login { min-height: 48vh }
+.porto .porto-login .panel { max-width: 430px; padding: clamp(1.1rem,4vw,2rem) }
+.porto .error { color: #a3173a }
+.porto-choice { margin-bottom: .7rem }
+
+
+
+@media (max-width: 900px) {
+  .p-menu-body { grid-template-columns: 1fr }
+  .p-index { position: static; display: flex; gap: .4rem 1.1rem; overflow-x: auto; scrollbar-width: none; padding-bottom: .4rem; border-bottom: 1px solid var(--line) }
+  .p-index::-webkit-scrollbar { display: none }
+  .p-index-btn { flex: none; font-size: 1.7rem; white-space: nowrap }
+  .p-index-btn sup { display: none }
+  .p-float-l { left: 0; top: 4% }
+  .p-float-r { right: 0; bottom: 8% }
+  .p-float { padding: .7rem .8rem; max-width: 9.2rem }
+  .p-float strong { font-size: 1.45rem }
+  .p-float span { font-size: .88rem }
+}
+@media (min-width: 901px) {
+  .p-title { font-size: clamp(5rem, 8.6vw, 10.6rem); white-space: nowrap }
+  .p-title-small { display: inline-block; margin: 0 .35em 0 0; font-size: .34em; vertical-align: .62em }
+}
+@media (max-width: 650px) {
+  .porto .top { margin: 10px 10px 0; padding: 5px 6px 5px 8px }
+  .porto .top { flex-wrap: nowrap }
+  .porto .top nav { display: none }
+  .porto .top-action { margin-left: auto; padding: .7rem .95rem }
+  .p-hero-bar span:last-child { display: none }
+  .p-item { grid-template-columns: minmax(0, 1fr) auto; row-gap: .6rem }
+  .p-dots { display: none }
+  .p-item .price { grid-column: 2; grid-row: 1 }
+  .p-item.has-photo { grid-template-columns: 4.1rem minmax(0, 1fr) auto; row-gap: .6rem }
+  .p-thumb { width: 4.1rem; grid-row: 1 }
+  .p-item.has-photo .p-item-main { grid-column: 2 }
+  .p-item.has-photo .price { grid-column: 3; grid-row: 1; align-self: center; padding-top: 0 }
+  .p-item.has-photo .p-add { grid-column: 2 / -1; grid-row: 2 }
+  .p-banner { aspect-ratio: 16 / 9; margin-top: 1rem }
+  .p-add { grid-column: 1 / -1; justify-self: start; margin-left: 0; min-height: 44px }
+  .service-grid { grid-template-columns: 1fr }
+  .p-foot-end { justify-content: center; text-align: center }
+  .porto #notice { bottom: 4.65rem }
+  .p-sub { font-size: .78rem }
+}
+@media (prefers-reduced-motion: reduce) { .porto * { transition: none !important; animation: none !important } }
+
+
+/* Movimento: entrada do hero, revelações ao rolar, trocas de seção e hovers. Respeita prefers-reduced-motion (regra no fim do arquivo). */
+@keyframes p-rise { from { opacity: 0; translate: 0 22px } to { opacity: 1; translate: 0 0 } }
+@keyframes p-fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes p-arch { from { opacity: 0; translate: 0 36px; scale: .93 } to { opacity: 1; translate: 0 0; scale: 1 } }
+@keyframes p-pop { from { opacity: 0; translate: 0 14px; scale: .97 } to { opacity: 1; translate: 0 0; scale: 1 } }
+@keyframes p-bob { 0%, 100% { translate: 0 0 } 50% { translate: 0 -9px } }
+.p-hero-bar { animation: p-fade .8s .05s both }
+.p-title-small { animation: p-rise .8s .1s cubic-bezier(.2,.7,.2,1) both }
+.p-title { animation: p-rise .9s .2s cubic-bezier(.2,.7,.2,1) both }
+.p-tag { animation: p-rise .8s .4s cubic-bezier(.2,.7,.2,1) both }
+.p-sub { animation: p-rise .8s .5s cubic-bezier(.2,.7,.2,1) both }
+.p-photo { animation: p-arch 1.1s .55s cubic-bezier(.2,.7,.2,1) both }
+.p-float-l { animation: p-rise .8s 1.2s cubic-bezier(.2,.7,.2,1) both, p-bob 7s 2s ease-in-out infinite }
+.p-float-r { animation: p-rise .8s 1.4s cubic-bezier(.2,.7,.2,1) both, p-bob 8s 2.2s ease-in-out infinite }
+#p-status { animation: p-fade .8s 1.5s both }
+.p-actions { animation: p-rise .8s 1.65s cubic-bezier(.2,.7,.2,1) both }
+.p-photo img { transition: scale 1.2s cubic-bezier(.2,.7,.2,1) }
+.p-photo:hover img { scale: 1.04 }
+.p-cta { transition: background .25s, translate .25s, box-shadow .25s }
+.p-cta:hover { translate: 0 -2px; box-shadow: 0 10px 24px rgba(14,142,168,.3) }
+.p-link { transition: color .2s, border-color .2s }
+.p-link:hover { color: var(--teal); border-color: var(--teal) }
+.p-index-btn { transition: color .3s, translate .3s }
+.p-index-btn:hover { translate: 6px 0 }
+.p-item { transition: background .3s, padding .3s }
+.p-item:hover { background: linear-gradient(90deg, rgba(14,142,168,.07), transparent 70%) }
+.p-item h4 { transition: color .25s }
+.p-item:hover h4 { color: var(--teal) }
+.p-thumb { overflow: hidden }
+.p-thumb img { transition: scale .6s cubic-bezier(.2,.7,.2,1) }
+.p-item:hover .p-thumb img { scale: 1.1 }
+.p-add { transition: background .2s, color .2s, border-color .2s, scale .15s }
+.p-add:active { scale: .96 }
+.p-panel.anim .p-panel-head, .p-panel.anim .p-banner, .p-panel.anim .p-group h3, .p-panel.anim .p-entries { animation: p-rise .6s cubic-bezier(.2,.7,.2,1) both }
+.p-panel.anim .p-banner { animation-delay: .08s }
+.p-panel.anim .p-item { animation: p-rise .6s calc(.14s + var(--i, 0) * 45ms) cubic-bezier(.2,.7,.2,1) both }
+.p-panel.anim .p-thumb img { animation: p-fade .8s .2s both }
+.rv { opacity: 0; translate: 0 28px; transition: opacity .9s ease, translate .9s cubic-bezier(.2,.7,.2,1) }
+.rv.in { opacity: 1; translate: 0 0 }
+.porto .cart-summary:not([hidden]) { animation: p-rise .5s cubic-bezier(.2,.7,.2,1) both }
+.porto #notice { transition: opacity .3s, translate .3s }
+.porto dialog[open] { animation: p-pop .3s cubic-bezier(.2,.7,.2,1) }
+.porto dialog::backdrop { animation: p-fade .3s both }
+.porto .tracking-card { animation: p-rise .5s both }
+.porto .admin-workspace .panel, .porto .admin-content .panel { transition: box-shadow .3s, translate .3s }
+.porto .admin-content .panel:hover { box-shadow: 0 10px 28px rgba(11,70,86,.08) }
+.porto .admin-nav .button { transition: background .2s, color .2s, translate .2s }
+.porto .admin-nav .button:hover { translate: 3px 0 }
+
+/* Sacola: stepper sem quebra e botão de envio sempre visível */
+.porto dialog { max-height: min(92dvh, 920px); overflow-y: auto; overscroll-behavior: contain }
+.porto dialog [data-form=checkout] .line { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: nowrap }
+.porto dialog [data-form=checkout] .line .row { flex: none; flex-wrap: nowrap; gap: .5rem; align-items: center }
+.porto dialog [data-form=checkout] .line .item-line { min-width: 0; flex: 1 }
+.porto dialog [data-form=checkout] > .button { position: sticky; bottom: 0; z-index: 2; box-shadow: 0 -14px 14px -2px var(--paper) }
+@media (max-width: 620px) { .porto dialog { width: calc(100vw - 1rem); max-width: none; margin-block: auto } }
+.porto dialog [data-form=checkout] > .bar { position: sticky; bottom: 3.35rem; z-index: 2; background: var(--paper); padding: .5rem 0 .2rem; margin: 0 }
+@media (prefers-reduced-motion: reduce) { .porto *, .porto *::before, .porto *::after, .porto dialog::backdrop { transition: none !important; animation: none !important } .rv { opacity: 1; translate: none } }
+
+/* Mobile quick-add: round "+" at thumb reach, label kept for screen readers */
+@media (max-width: 650px) {
+  .porto .p-item, .porto .p-item.has-photo { grid-template-columns: 4.1rem minmax(0, 1fr) 3rem; grid-template-rows: auto auto; row-gap: .15rem; column-gap: .7rem; align-items: center }
+  .porto .p-item:not(.has-photo) { grid-template-columns: minmax(0, 1fr) 3rem }
+  .porto .p-item.has-photo .p-thumb { grid-column: 1; grid-row: 1 / span 2 }
+  .porto .p-item.has-photo .p-item-main { grid-column: 2; grid-row: 1 }
+  .porto .p-item.has-photo .price { grid-column: 2; grid-row: 2; justify-self: start; align-self: start; padding-top: 0 }
+  .porto .p-item:not(.has-photo) .p-item-main { grid-column: 1; grid-row: 1 }
+  .porto .p-item:not(.has-photo) .price { grid-column: 1; grid-row: 2; justify-self: start; padding-top: 0 }
+  .porto .p-item .p-add, .porto .p-item.has-photo .p-add { grid-column: -2 / -1; grid-row: 1 / span 2; justify-self: end; align-self: center; margin: 0; width: 2.9rem; height: 2.9rem; min-height: 2.9rem; padding: 0; border-radius: 50%; font-size: 0; line-height: 0; display: grid; place-items: center; background: var(--ink); color: #fff; border: 0; box-shadow: 0 6px 16px -6px rgba(11, 70, 86, .55); position: relative; -webkit-tap-highlight-color: transparent }
+  .porto .p-item .p-add::before { content: ""; position: absolute; inset: 0; margin: auto; width: 1.15rem; height: 1.15rem; pointer-events: none; background: linear-gradient(#fff,#fff) center/100% 2px no-repeat, linear-gradient(#fff,#fff) center/2px 100% no-repeat; font: inherit }
+  .porto .p-item .p-add::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--teal); opacity: 0; scale: .8; pointer-events: none }
+  .porto .p-item .p-add:active { scale: .88; background: var(--teal) }
+  .porto .p-item .p-add:active::after { animation: p-ring .5s ease-out }
+  .porto .p-item.is-off .p-add { display: none }
+}
+@keyframes p-ring { from { opacity: .9; scale: .9 } to { opacity: 0; scale: 1.7 } }
+
+.p-hero { padding-top: clamp(.9rem,2vw,1.3rem) }
+.p-hero-bar { padding-bottom: clamp(.85rem,1.6vw,1.35rem) }
+.p-stage { margin-top: clamp(.85rem,2vw,1.35rem) }
+.p-photo { width: min(440px,74vw); aspect-ratio: 1.65; border-radius: 42% 42% 8px 8px / 48% 48% 8px 8px }
+.p-photo img { object-position: center 59% }
+.p-status { margin-top: .9rem }
+.p-actions { padding: 1rem 0 clamp(1.35rem,3vw,2rem) }
+.p-table-hero { padding: 1rem 1rem 1.25rem }
+.porto .p-table-hero .p-title { font: 400 clamp(2rem,4vw,3rem)/1 var(--display); animation: none }
+.p-table-hero p { margin-top: .65rem }
+.p-table-hero .p-status { margin-top: .6rem }
+.porto-table-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; margin: .8rem 0 .15rem }
+.porto .porto-table-actions .button { padding: .65rem .85rem; letter-spacing: .07em; min-height: 44px }
+.porto .porto-table-actions .button:disabled { opacity: .85; background: #e2efed; color: var(--deep); border-color: #a6c6c2 }
+.porto-staff-requests { padding: .9rem; margin-bottom: 1.1rem; border: 1px solid #9dc4cc; border-radius: 12px; background: #eaf5f5 }
+.porto .porto-staff-requests h2 { font-size: clamp(1.55rem,2.6vw,2.2rem); margin-bottom: .65rem }
+.porto-request-list { display: grid; gap: .45rem }
+.porto-request { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .55rem; padding: .65rem; background: var(--surface); border-left: 3px solid var(--teal); border-radius: 6px }
+.porto-request.is-bill { border-left-color: var(--red) }
+.porto-request span { display: block; color: var(--muted); font-size: .875rem }
+.porto .porto-request .button { padding: .55rem .75rem; letter-spacing: .04em }
+.porto-report-table { overflow-x: auto }
+.porto-report-table table { width: 100%; border-collapse: collapse; text-align: left }
+.porto-report-table :is(th,td) { padding: .6rem .5rem; border-bottom: 1px solid var(--line); white-space: nowrap }
+.porto-report-table th { font-size: .85rem }
+.porto-report-table td { font-size: .9rem }
+.porto-report-table :is(th,td):last-child { text-align: right }
+@media (min-width: 741px) {
+  .porto .p-title { font-size: clamp(3.8rem,6vw,7.2rem) }
+  .p-menu-body { grid-template-columns: minmax(150px, .3fr) minmax(0,1fr); gap: clamp(1.3rem,3vw,2.75rem) }
+  .p-index { gap: .25rem }
+  .p-index-btn { font-size: clamp(1.27rem,2.1vw,2rem); color: var(--muted); padding: .45rem 0 }
+  .porto .admin-layout { grid-template-columns: 155px minmax(0,1fr); gap: clamp(.85rem,2vw,1.7rem) }
+  .porto .admin-nav { gap: .65rem; padding: .5rem }
+  .porto .admin-nav .button { min-height: 34px; padding: .45rem .55rem; font-size: .67rem; letter-spacing: .035em }
+}
+@media (max-width: 740px) {
+  .porto .p-title { font-size: clamp(2.5rem,9vw,4.7rem) }
+  .p-photo { width: min(360px,78vw); aspect-ratio: 1.55 }
+}
+
+/* Quadro de pedidos */
+.porto.admin-page:has(.porto-kanban) .admin-hero-inner { padding-block: .8rem }
+.porto.admin-page:has(.porto-kanban) .admin-hero h1 { font-size: clamp(2.25rem,4vw,3.4rem) }
+.porto.admin-page:has(.porto-kanban) .admin-layout { padding-top: clamp(1rem,2vw,1.5rem) }
+.porto-order-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .55rem .75rem;
+  margin-bottom: .9rem;
+}
+.porto-order-tools .table-filter { flex: 0 1 11rem; margin: 0 }
+.porto-order-tools .admin-filter-label { margin: 0; gap: 0 }
+.porto-order-tools .admin-filter-label strong { display: none }
+.porto-order-tools .admin-stages { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 }
+.porto-order-tools .admin-stages button {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: .35rem .55rem;
+  gap: .35rem;
+  border-radius: 8px;
+}
+.porto-order-tools .admin-stages strong { font-size: .8rem }
+.porto-order-tools .stage-dot { display: none }
+.porto-kanban {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(168px,1fr));
+  gap: .7rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  align-items: start;
+  padding-bottom: .65rem;
+  scrollbar-width: thin;
+}
+.porto-kanban.single-stage { grid-template-columns: minmax(0,1fr); max-width: 540px }
+.porto-lane {
+  --ticket: #fff4ce;
+  --ticket-border: #e2c978;
+  --stage-ink: #634508;
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: .55rem;
+  padding: .5rem;
+  border-radius: 10px;
+  border: 1px solid #d7ddda;
+  background: #eeefea;
+}
+.porto-lane[data-stage=preparing] { --ticket: #e0effb; --ticket-border: #a0bed7; --stage-ink: #194665 }
+.porto-lane[data-stage=ready] { --ticket: #e0f2e5; --ticket-border: #a2c9b0; --stage-ink: #265d40 }
+.porto-lane[data-stage=delivered] { --ticket: #f5f3ed; --ticket-border: #d4d1c8; --stage-ink: #4e5149 }
+.porto-lane > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem;
+  padding: .55rem .45rem;
+  color: var(--stage-ink);
+}
+.porto .porto-lane > header h3 { font: 700 .95rem/1.15 var(--body) }
+.porto-lane > header span { font-size: .78rem; font-weight: 750; background: var(--ticket); border: 1px solid var(--ticket-border); border-radius: 20px; padding: .1rem .45rem }
+.porto-lane-empty { color: #566562; padding: .55rem .45rem .85rem; font-size: .84rem }
+.porto-ticket {
+  display: grid;
+  align-content: start;
+  gap: .6rem;
+  padding: .72rem;
+  border: 1px solid var(--ticket-border);
+  border-top: 4px solid var(--ticket-border);
+  border-radius: 4px 4px 7px 7px;
+  background: var(--ticket);
+  box-shadow: 0 3px 5px #172a2314;
+  color: #1a2a27;
+  overflow-wrap: anywhere;
+}
+.porto-ticket-head { display: grid; gap: .2rem }
+.porto-ticket-head h4 { margin: 0; font: 750 1.08rem/1.15 var(--body) }
+.porto-ticket-head span { color: #48544e; font-size: .77rem; font-variant-numeric: tabular-nums }
+.porto-ticket-items { display: grid; gap: .27rem; padding: .55rem 0 0; margin: 0; border-top: 1px solid #253a2c28; list-style: none }
+.porto-ticket-items li { display: grid; grid-template-columns: minmax(1.45rem,auto) 1fr; gap: .3rem; font-size: .875rem; line-height: 1.35 }
+.porto-ticket-items strong { color: var(--stage-ink) }
+.porto-ticket-notes { padding: .35rem .4rem; border-radius: 4px; background: #ffffff85; font-size: .8rem; line-height: 1.35 }
+.porto-ticket-details { font-size: .8rem; color: #384943 }
+.porto-ticket-details summary { font-weight: 650; cursor: pointer; min-height: 26px }
+.porto-ticket-details p { margin-top: .28rem; line-height: 1.4 }
+.porto-ticket-details a { text-decoration: underline }
+.porto .porto-ticket .porto-ticket-action {
+  width: 100%;
+  white-space: normal;
+  min-height: 42px;
+  padding: .42rem .3rem;
+  font: 700 .78rem/1.15 var(--body);
+  letter-spacing: 0;
+  text-transform: none;
+  background: var(--stage-ink);
+  border-color: var(--stage-ink);
+}
+.porto .porto-ticket .porto-ticket-action:hover { filter: brightness(1.15) }
+.porto-stock-list { max-height: 65vh; overflow: auto; padding-right: .35rem }
+.porto-stock-list small, .porto-account-method { display: block; color: var(--muted); font-size: .82rem }
+.porto-pos-note { font-size: .8rem; font-weight: 650; color: var(--stage-ink) }
+.porto-table-map { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); gap: .8rem }
+.porto .porto-map-card[data-occupied=true] { border-left: 4px solid var(--teal) }
+.porto-map-card .row { gap: .4rem }
+.porto .porto-map-card .button { padding: .5rem .65rem; letter-spacing: .03em }
+.porto-transfer-list { display: grid; gap: .45rem; border: 1px solid var(--line); border-radius: 8px }
+.porto-transfer-list label { display: flex; align-items: center; gap: .55rem }
+.porto-transfer-list input { width: auto }
+.porto-transfer-list small { display: block; color: var(--muted) }
+.porto-receipt { display: grid; gap: .45rem; margin: .7rem 0 1rem }
+.porto-receipt h4 { margin: .35rem 0 0 }
+.porto-receipt .line { padding: .22rem 0 }
+.porto-receipt .row { border-top: 1px solid currentColor; padding-top: .5rem }
+@media print {
+  body.porto > dialog[open]:has(.porto-receipt) {
+    width: min(100%,72mm); max-height: none; padding: 2mm; overflow: visible;
+    box-shadow: none; border: 0; color: #000; background: #fff; font: 11pt/1.3 monospace;
+  }
+  body.porto > dialog[open]:has(.porto-receipt) > .row.bar { display: none }
+  .porto-receipt .line, .porto-receipt h4 { break-inside: avoid }
+}
+@media (max-width: 740px) {
+  .porto-order-tools .table-filter { flex: 1 1 9rem }
+  .porto-order-tools .admin-stages { flex: 1 1 100% }
+  .porto-kanban { grid-template-columns: repeat(4,minmax(228px,77%)); scroll-snap-type: x proximity }
+  .porto-lane { scroll-snap-align: start }
+}
+
+/* Painel operacional */
+.porto-console-active > .top, .porto-console-active > footer { display: none }
+.porto.admin-page.porto-console-active { background: #f1f4f3; color: #1d302e }
+.porto-console {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr);
+}
+.porto-console-bar {
+  display: flex;
+  align-items: center;
+  gap: .75rem 1rem;
+  padding: .55rem 1rem;
+  background: #103b46;
+  color: #fff;
+  border-bottom: 1px solid #082e39;
+}
+.porto-console-brand {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  flex: 0 1 auto;
+  font: 750 .94rem/1.25 var(--body);
+}
+.porto-console-brand img { width: 34px; height: 34px; border-radius: 50%; background: white }
+.porto-console-quick, .porto-console-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem }
+.porto-console-actions { margin-left: auto }
+.porto .porto-console-bar .button {
+  padding: .48rem .66rem;
+  min-height: 34px;
+  border-radius: 7px;
+  font: 650 .81rem/1.1 var(--body);
+  letter-spacing: 0;
+  text-transform: none;
+  color: #fff;
+  border-color: #96b5bf80;
+}
+.porto .porto-console-bar .button:hover,
+.porto .porto-console-bar .button[aria-pressed=true] { background: #e4f3f4; color: #123f4b; border-color: #e4f3f4 }
+.porto .porto-console-bar .button[data-tab="Garçom"] { background: #ccf3ed; color: #163d38; border-color: #ccf3ed }
+.porto-console-body {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 160px minmax(0,1fr);
+}
+.porto-console-side { min-height: 0; background: #fff; border-right: 1px solid #d7e2df }
+.porto-console .admin-nav {
+  position: static;
+  display: grid;
+  gap: .75rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: .7rem .55rem;
+}
+.porto-console .admin-nav-group { display: grid; gap: .1rem }
+.porto-console .admin-nav-group > p {
+  display: block;
+  margin: .2rem .5rem;
+  font-size: .66rem;
+  color: #46605d;
+}
+.porto-nav-group summary { cursor: pointer; padding: .35rem .5rem; font-size: .76rem; color: #31504b; font-weight: 700 }
+.porto-nav-group .admin-nav-group { margin-top: .2rem }
+.porto .porto-console .admin-nav .button {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  padding: .38rem .52rem;
+  min-height: 32px;
+  border-radius: 7px;
+  font: 650 .83rem/1.2 var(--body);
+  letter-spacing: 0;
+  text-transform: none;
+  translate: none;
+}
+.porto .porto-console .admin-nav .button[aria-pressed=true] { background: #ddf0ee; color: #104942; border-color: #b5d9d2 }
+.porto-console-workspace {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  gap: .5rem;
+  padding: .85rem clamp(.7rem,1.5vw,1.3rem);
+}
+.porto-console #staff-content { min-height: 0; min-width: 0; flex: 1; overflow: auto; padding-bottom: .5rem }
+.porto-console .admin-section-head { margin: 0 0 .58rem }
+.porto .porto-console .admin-section-head h2 { font: 750 clamp(1.45rem,2.3vw,2rem)/1.15 var(--body); letter-spacing: -.035em }
+.porto-console .admin-section-head p { margin-top: .2rem; font-size: .9rem }
+.porto-console .porto-staff-requests { margin: 0; padding: 0; background: #e4f2ef }
+.porto-console .porto-staff-requests summary { padding: .45rem .65rem; cursor: pointer; font-size: .86rem; font-weight: 700 }
+.porto-console .porto-staff-requests summary strong { padding: .1rem .35rem; background: #14574f; color: #fff; border-radius: 6px; margin-left: .3rem }
+.porto-console .porto-request-list { padding: 0 .6rem .6rem; max-height: 25dvh; overflow: auto }
+.porto-console .porto-order-tools { align-items: center; margin-bottom: .5rem; gap: .4rem .6rem }
+.porto-console .table-filter { flex: 0 1 auto; display: flex; align-items: center; gap: .3rem; white-space: nowrap }
+.porto-console .table-filter select { min-width: 7rem; padding: .35rem .5rem }
+.porto-console .admin-stages button { min-height: 34px }
+.porto-console .porto-lane-scroll { display: grid; align-content: start; gap: .5rem; min-width: 0 }
+.porto-console .porto-lane-scroll:focus-visible { outline: 2px solid #19796d; outline-offset: -2px }
+.porto-console .porto-ticket { gap: .38rem; padding: .55rem }
+.porto-console .porto-ticket-head { grid-template-columns: 1fr auto; align-items: baseline; gap: .3rem }
+.porto-console .porto-ticket-head h4 { font-size: .98rem }
+.porto-console .porto-ticket-items { padding-top: .4rem }
+.porto-console .porto-ticket-details .button { display: inline-flex; min-height: 30px; padding: .3rem .45rem; margin-top: .3rem; font-size: .7rem; letter-spacing: 0; text-transform: none }
+.porto .porto-console .porto-nav-toggle { display: none }
+.porto-waiter { display: grid; gap: .55rem }
+.porto .porto-waiter-guest { grid-template-columns: minmax(95px,.75fr) 1.2fr 1fr 1.25fr; padding: .65rem; gap: .45rem }
+.porto-waiter-tools { gap: .5rem }
+.porto-waiter-tools input[type=search] { max-width: 300px }
+.porto-waiter-selected { display: flex; align-items: center; gap: .35rem }
+.porto-waiter-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,225px),1fr)); gap: .45rem; align-content: start }
+.porto .porto-waiter-grid article { padding: .5rem .65rem; grid-template-columns: 1fr auto; align-items: center; gap: .4rem }
+.porto-waiter-grid article small { display: block; color: var(--muted) }
+.porto-stepper { display: flex; align-items: center; gap: .15rem }
+.porto .porto-stepper .button { min-width: 28px; min-height: 32px; padding: .2rem .35rem; font-size: 1rem; letter-spacing: 0 }
+.porto .porto-stepper input { width: 2.3rem; text-align: center; padding: .2rem; appearance: textfield }
+.porto-stepper input::-webkit-inner-spin-button { appearance: none }
+[data-waiter-choice] { grid-column: 1 / -1 }
+[data-waiter-choice]:empty { display: none }
+.porto-waiter-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .4rem;
+  padding: .6rem;
+  background: #fff;
+  border: 1px solid #d7e2df;
+  border-radius: 8px;
+}
+.porto-waiter-footer .error { flex-basis: 100% }
+.porto-console .error:empty { display: none }
+@media (min-width: 900px) and (min-height: 530px) {
+  body.porto-console-active { height: 100dvh; min-height: 0; overflow: hidden }
+  .porto-console { height: 100dvh }
+  .porto-console-side { overflow-y: auto; scrollbar-width: thin }
+  .porto-console #staff-content.porto-board-workspace { display: flex; flex-direction: column; overflow: hidden }
+  .porto-board-workspace .order-results { display: flex; flex: 1; min-height: 0; min-width: 0 }
+  .porto-console .porto-kanban { width: 100%; min-height: 0; align-items: stretch; grid-template: minmax(0,1fr) / repeat(4,minmax(150px,1fr)); padding-bottom: .25rem }
+  .porto-console .porto-kanban.single-stage { grid-template-columns: minmax(0,1fr) }
+  .porto-console .porto-lane { min-height: 0; grid-template-rows: auto minmax(0,1fr); align-content: stretch; padding: .38rem }
+  .porto-console .porto-lane-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 0 .1rem .25rem }
+}
+@media (max-width: 899px) {
+  .porto-console-bar { flex-wrap: wrap; padding: .5rem .7rem; gap: .45rem }
+  .porto-console-quick { order: 3; flex: 1 1 100% }
+  .porto-console-body { grid-template-columns: minmax(0,1fr) }
+  .porto-console-side { border-right: 0 }
+  .porto .porto-console .porto-nav-toggle { display: inline-flex; margin: .35rem .7rem }
+  .porto-nav-toggle[aria-expanded=false]+#porto-console-nav { display: none }
+  .porto-console .admin-nav { grid-template-columns: repeat(auto-fit,minmax(134px,1fr)) }
+  .porto-console .porto-kanban { min-width: 0 }
+  .porto .porto-waiter-guest { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
+@media (max-width: 450px) {
+  .porto-console-actions a { display: none }
+  .porto-console-workspace { padding-inline: .5rem }
+  .porto-console .table-filter { flex: 1 1 100% }
+  .porto-console .porto-ticket-head { grid-template-columns: 1fr }
+}
+
+/* Superfícies claras do painel */
+.porto .porto-console-workspace {
+  --ink: #172a2b;
+  --muted: #425758;
+  --surface: #fff;
+  --line: #c4d1d1;
+  color: var(--ink);
+}
+.porto .porto-console .panel {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: 0 2px 5px #172a2b0a;
+}
+.porto .porto-console .panel h3 { font: 700 1.16rem/1.25 var(--body); color: var(--ink) }
+.porto .porto-console .panel h4 { color: var(--ink) }
+.porto .porto-console .panel .subtle,
+.porto .porto-console .porto-map-card p { color: var(--muted) }
+.porto .porto-console .panel .price, .porto .porto-console .finance strong { color: #154b46 }
+.porto .porto-console .finance > div { background: #e8f2f0; color: var(--ink) }
+.porto .porto-console .panel .button.outline {
+  background: #fff; color: #173e45; border-color: #7a9698;
+}
+.porto .porto-console .panel .button.outline:hover { background: #e2eeec; color: #172a2b; border-color: #446c6d }
+.porto .porto-console .porto-map-card { padding: .8rem; gap: .55rem }
+.porto .porto-console .porto-map-card[data-occupied=true] { background: #eaf5f2; border-left-color: #168171 }
+.porto .porto-console .porto-map-card .button { min-height: 36px; border-radius: 8px; font-size: .8rem; letter-spacing: 0; text-transform: none }
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Barra de demonstração e login da equipe */
+.demo-bar{background:#b3241b;color:#fff;font:500 12px/1.2 Jost,system-ui,sans-serif;letter-spacing:.04em;text-align:center;padding:7px 12px;position:relative;z-index:70}
+.demo-bar b{text-transform:uppercase;letter-spacing:.12em;margin-right:2px}
+.demo-bar button{margin-left:10px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7);border-radius:99px;padding:2px 10px;font:inherit;cursor:pointer}
+.demo-bar button:hover{background:#fff;color:#12295f}
+@media print{.demo-bar{display:none}}
+.porto .admin-login-logo{width:110px;height:110px;object-fit:cover;border-radius:50%;border:1px solid var(--ink);box-shadow:0 14px 30px -18px #12295f;margin-bottom:.6rem}
