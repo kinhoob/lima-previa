@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12295f">
+  <meta name="description" content="Cardápio e pedidos da Lima Cocina Peruana, nas Graças, Recife.">
+  <title>Lima Cocina Peruana · Demonstração</title>
+  <link rel="icon" href="/lima-previa/assets/lima-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/lima-previa/style.css">
+  <link rel="stylesheet" href="/lima-previa/porto.css?v=2">
+  <script src="/lima-previa/imgs-a.js?v=2"></script>
+  <script src="/lima-previa/imgs-b.js?v=2"></script>
+  <script src="/lima-previa/imgs.js?v=2"></script>
+  <script src="/lima-previa/demo-api.js"></script>
+  <script type="module" src="/lima-previa/app.js?v=2"></script>
+</head>
+<body class="porto">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="top">
+    <a class="brand" href="/lima-previa/" aria-label="Lima Cocina Peruana, início"><img src="/lima-previa/assets/lima-logo.jpg" alt=""><span>Lima</span></a>
+    <nav aria-label="Principal"><a href="/lima-previa/#cardapio">Cardápio</a><a href="/lima-previa/unidades/lima/delivery/">Delivery</a><a href="/lima-previa/unidades/lima/admin/">Área da equipe</a></nav>
+    <a class="button top-visit" href="#cardapio">Ver cardápio</a>
+    <button class="top-action" id="top-order" hidden>Meu pedido <span id="top-count">0</span></button>
+  </header>
+  <main id="conteudo"></main>
+<footer class="p-footer">
+    <div class="p-foot-big">
+      <p class="p-foot-eyebrow">Lima Cocina Peruana</p>
+      <h2>Cocina peruana <em>no coração das Graças</em></h2>
+      <address>Rua Bruno Maia, 62<br><em>Graças · Recife</em></address>
+    </div>
+    <div class="p-foot-grid">
+      <div><small>Horários</small><span id="p-hours"><span>Ter–Dom · 12h–15h30</span><span>18h30–22h30</span><span>Segunda fechado</span></span></div>
+      <div><small>Contato</small><a href="https://wa.me/5581993870378">WhatsApp</a><a href="https://www.instagram.com/limacozinhaperuana/">Instagram</a></div>
+      <div><small>Demonstração</small><span>Prévia sem backend: os pedidos ficam só neste aparelho.</span></div>
+    </div>
+    <div class="p-foot-end"><span>Lima · Demonstração</span><span class="p-foot-credit">Os pedidos feitos aqui não são enviados ao restaurante.</span></div>
+  </footer>
+  <dialog id="modal"></dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>
